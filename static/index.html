@@ -1,0 +1,155 @@
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Movie Recommender</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>html{font-family:Inter,system-ui,Segoe UI,Roboto,Arial}</style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800">
+  <header class="sticky top-0 z-20 bg-white/80 backdrop-blur border-b">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="h-8 w-8 rounded-xl bg-gradient-to-tr from-indigo-500 to-fuchsia-500"></div>
+        <div>
+          <div class="font-semibold">Movie Recommender</div>
+          <div class="text-xs text-slate-500">Trending • CF • Hybrid • Content-Based</div>
+        </div>
+      </div>
+      <nav class="text-xs text-slate-500">
+        <span>Demo hệ thống gợi ý phim</span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-6">
+    <section class="mb-6">
+      <div class="flex gap-2 flex-wrap">
+        <button data-tab="trending" class="tab px-4 py-2 rounded-xl bg-indigo-600 text-white">Trending</button>
+        <button data-tab="cf" class="tab px-4 py-2 rounded-xl border">CF (theo người dùng)</button>
+        <button data-tab="hybrid" class="tab px-4 py-2 rounded-xl border">Hybrid</button>
+        <button data-tab="content" class="tab px-4 py-2 rounded-xl border">Content-Based</button>
+      </div>
+    </section>
+
+    <!-- Trending -->
+    <section id="panel-trending" class="grid gap-4">
+      <p class="text-sm text-slate-600">Danh sách phim trending 7 ngày.</p>
+      <div id="trending-grid" class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+    </section>
+
+    <!-- CF -->
+    <section id="panel-cf" class="hidden grid gap-4">
+      <div class="flex flex-wrap gap-3 items-center">
+        <div class="flex items-center gap-2">
+          <label class="text-sm" for="cf-user-id">User ID:</label>
+          <input id="cf-user-id" type="number"
+                 class="w-28 border rounded px-2 py-1"
+                 placeholder="vd: 1" />
+        </div>
+
+        <div class="flex items-center gap-2">
+          <label class="text-sm" for="cf-n">Số lượng:</label>
+          <input id="cf-n" type="number" value="12"
+                 class="w-24 border rounded px-2 py-1" />
+        </div>
+
+        <div class="flex items-center gap-2">
+          <label class="text-sm" for="cf-max">Lấy ngẫu nhiên các phim chưa xem:</label>
+          <input id="cf-max" type="number" value="1000"
+                 class="w-28 border rounded px-2 py-1" />
+        </div>
+
+        <button id="btnCF"
+                class="ml-auto px-4 py-2 rounded bg-indigo-600 text-white">
+          Gợi ý CF
+        </button>
+      </div>
+      <div id="cf-grid" class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+    </section>
+
+    <!-- Conten-based -->
+    <section id="panel-content" class="hidden grid gap-4">
+      <div class="flex flex-wrap gap-3 items-center">
+        <div class="flex items-center gap-2 flex-1 min-w-[260px]">
+          <label class="text-sm" for="cb-title">Tiêu đề phim:</label>
+          <input id="cb-title"
+                 class="flex-1 border rounded px-3 py-2"
+                 placeholder="Nhập tiêu đề phim (vd: Toy Story (1995))" />
+        </div>
+
+        <div class="flex items-center gap-2">
+          <label class="text-sm" for="cb-n">Số lượng:</label>
+          <input id="cb-n" type="number" value="12"
+                 class="w-24 border rounded px-2 py-1" />
+        </div>
+
+        <button id="btnCB"
+                class="px-4 py-2 rounded bg-indigo-600 text-white">
+          Gợi ý Content-Based
+        </button>
+      </div>
+      <div id="cb-grid" class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+    </section>
+
+    <!-- Hybrid -->
+    <section id="panel-hybrid" class="hidden grid gap-4">
+      <div class="flex flex-wrap gap-3 items-center">
+        <div class="flex items-center gap-2">
+          <label class="text-sm" for="hy-user-id">User ID:</label>
+          <input id="hy-user-id" type="number"
+                 class="w-28 border rounded px-2 py-1"
+                 placeholder="vd: 1" />
+        </div>
+
+        <div class="flex items-center gap-2 flex-1 min-w-[260px]">
+          <label class="text-sm" for="hy-title">Tiêu đề phim:</label>
+          <input id="hy-title"
+                 class="flex-1 border rounded px-3 py-2"
+                 placeholder="Nhập tiêu đề phim (vd: Toy Story (1995))" />
+        </div>
+
+        <div class="flex items-center gap-2">
+          <label class="text-sm" for="hy-n">Số lượng:</label>
+          <input id="hy-n" type="number" value="12"
+                 class="w-24 border rounded px-2 py-1" />
+        </div>
+
+        <div class="flex items-center gap-2">
+          <label class="text-sm" for="hy-k">Lấy ngẫu nhiên:</label>
+          <input id="hy-k" type="number" value="50"
+                 class="w-24 border rounded px-2 py-1" />
+        </div>
+
+        <button id="btnHybrid"
+                class="px-4 py-2 rounded bg-indigo-600 text-white">
+          Gợi ý Hybrid
+        </button>
+      </div>
+      <div id="hy-grid" class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+    </section>
+  </main>
+
+  <template id="card">
+    <article class="rounded-xl overflow-hidden border bg-white">
+      <div class="aspect-[2/3] bg-slate-200 flex items-center justify-center text-slate-400 text-sm poster">Poster</div>
+      <div class="p-3">
+        <div class="font-semibold text-sm title"></div>
+        <div class="text-xs text-slate-500 meta"></div>
+        <div class="text-xs mt-1 text-slate-600 extra"></div>
+      </div>
+    </article>
+  </template>
+
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 hidden z-50">
+    <div class="rounded-xl bg-rose-600 text-white px-4 py-2 shadow-lg">
+      Lỗi: <span id="toast-msg">Có lỗi xảy ra</span>
+    </div>
+  </div>
+
+  <script src="/static/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+venv/
+artifacts/
+kaggle/
+__pycache__/
+.env
+*.pkl
+*.npz
+*.csv
